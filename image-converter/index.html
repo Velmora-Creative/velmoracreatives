@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Image Format Converter &amp; Compressor – WebP, JPG, PNG | Velmora Creatives</title>
+<meta name="description" content="Convert and compress images to WebP, JPG or PNG right in your browser. Free, private, no uploads. Adjust quality, preview the result and download instantly.">
+<link rel="canonical" href="https://velmoracreatives.com/image-converter/">
+<meta name="theme-color" content="#0f172a">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+ <div class="header-inner">
+  <a class="brand" href="/">Velmora <span>Creatives</span></a>
+  <nav class="nav" aria-label="Main navigation">
+  <a href="/image-converter/" class="active">Image Converter</a>
+  <a href="/image-cropper/">Image Cropper</a>
+  <a href="https://velmoracreatives.com">ClearPane</a>
+  <a href="https://velmoracreatives.com">KitMint</a>
+  <a href="/#all-tools">All Tools</a>
+</nav>
+ </div>
+</header>
+
+<main>
+ <section class="hero">
+  <h1>Image Format Converter &amp; Compressor</h1>
+  <p>Convert PNG, JPG, WebP and BMP images and shrink their file size instantly. Everything runs in your browser, so your files never leave your device.</p>
+ </section>
+
+ <section class="card" aria-label="Image converter tool">
+  <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Upload an image by clicking or dragging and dropping">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+   <strong>Drop your image here or click to browse</strong>
+   <small>Supports PNG, JPG, JPEG, WebP and BMP</small>
+   <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,.png,.jpg,.jpeg,.webp,.bmp" hidden>
+  </div>
+  <div id="error" class="error" role="alert"></div>
+
+  <div id="workspace" class="workspace">
+   <div class="grid">
+    <div class="controls">
+     <div>
+      <label class="lbl" for="format">Output format</label>
+      <select id="format">
+       <option value="image/webp">WebP (smallest size)</option>
+       <option value="image/jpeg">JPG (best compatibility)</option>
+       <option value="image/png">PNG (lossless, transparency)</option>
+      </select>
+     </div>
+     <div id="sliderWrap" class="slider-wrap">
+      <label class="lbl" for="quality"><span>Quality</span><span id="qualityVal">80%</span></label>
+      <input id="quality" type="range" min="10" max="100" step="1" value="80">
+      <div id="qualityHint" class="hint">Lower quality means a smaller file.</div>
+     </div>
+     <div class="filename" id="fileName"></div>
+     <div style="display:flex;flex-direction:column;gap:10px">
+      <button id="downloadBtn" class="btn btn-primary" type="button" disabled>
+       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+       Download
+      </button>
+      <button id="resetBtn" class="btn btn-ghost" type="button">Reset &amp; upload another</button>
+     </div>
+    </div>
+
+    <div class="preview">
+     <div class="preview-box">
+      <img id="previewImg" alt="Converted image preview">
+      <div id="spinner" class="spinner">Processing…</div>
+     </div>
+     <div class="stats">
+      <div class="stat"><div class="k">Original size</div><div class="v" id="origSize">–</div></div>
+      <div class="stat"><div class="k">New size</div><div class="v" id="newSize">–</div></div>
+      <div class="stat"><div class="k">Dimensions</div><div class="v" id="dims">–</div></div>
+      <div class="stat"><div class="k">Space saved</div><div class="v"><span id="badge" class="badge mid">–</span></div></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <p class="privacy">🔒 100% private: images are processed locally with the HTML5 Canvas API and are never uploaded.</p>
+
+ <article>
+  <h2>How to Use the Image Converter &amp; Compressor</h2>
+  <p>This free tool lets you change an image's format and reduce its file size in a few seconds, without installing software or creating an account. Follow these steps:</p>
+  <ol>
+   <li><strong>Add your image.</strong> Drag a PNG, JPG, JPEG, WebP or BMP file onto the upload area, or click the area to browse your device.</li>
+   <li><strong>Choose an output format.</strong> Pick WebP for the smallest files, JPG for universal compatibility, or PNG when you need lossless quality or transparency.</li>
+   <li><strong>Adjust the quality slider.</strong> The slider runs from 10% to 100% and starts at 80%, which is a strong balance of size and sharpness for most photos. It is disabled for PNG because PNG is lossless and ignores a quality value.</li>
+   <li><strong>Check the preview.</strong> The preview updates automatically and shows the original size, the new size, the exact pixel dimensions and a badge with the percentage of space saved.</li>
+   <li><strong>Download or start over.</strong> Click Download to save the file as <em>your-filename-optimized.ext</em>, or press Reset to upload another image.</li>
+  </ol>
+  <p>Because the conversion happens inside your browser, nothing is sent to a server. That makes the tool fast and safe for personal photos, client work and unreleased designs.</p>
+
+  <h2>WebP vs. JPG vs. PNG: Which Format Should You Choose?</h2>
+  <p>Each format was designed for a different job. Picking the right one can cut your page weight dramatically without any visible loss in quality.</p>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Format</th><th>Compression</th><th>Transparency</th><th>Best for</th></tr></thead>
+    <tbody>
+     <tr><td>WebP</td><td>Lossy or lossless, typically 25–35% smaller than JPG</td><td>Yes</td><td>Websites, blogs, online stores, modern apps</td></tr>
+     <tr><td>JPG</td><td>Lossy, no transparency</td><td>No</td><td>Photographs, email attachments, older software</td></tr>
+     <tr><td>PNG</td><td>Lossless, larger files</td><td>Yes</td><td>Logos, screenshots, icons, text-heavy graphics</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <h3>When to use WebP</h3>
+  <p>WebP is the best default for the web. It supports both transparency and efficient compression, and every current major browser can display it. Smaller images mean faster page loads, better Core Web Vitals scores and lower bandwidth costs.</p>
+  <h3>When to use JPG</h3>
+  <p>Choose JPG when you need maximum compatibility, such as sending pictures to people who may use older devices, uploading to platforms that reject newer formats, or printing. JPG does not support transparency, so this tool fills transparent areas with white before converting.</p>
+  <h3>When to use PNG</h3>
+  <p>Use PNG for graphics with sharp edges, flat colours, text or transparency, such as logos, UI screenshots and icons. Because PNG is lossless, file sizes can be large for photographs, so avoid it for detailed photos unless you need perfect fidelity.</p>
+  <h3>Practical compression tips</h3>
+  <ul>
+   <li>Start at 80% quality. Most people cannot see the difference from 100%, but the file is often far smaller.</li>
+   <li>Convert photos to WebP or JPG, and keep logos and screenshots as PNG or lossless-looking WebP.</li>
+   <li>Resize oversized images before uploading them to your site, since pixel dimensions affect file size as much as quality.</li>
+   <li>Keep your original file. Lossy compression discards data that cannot be recovered.</li>
+  </ul>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq">
+   <h3>Are my images uploaded to a server?</h3>
+   <p>No. The conversion is performed entirely in your browser using the HTML5 Canvas API. Your files never leave your device, and nothing is stored or logged.</p>
+  </div>
+  <div class="faq">
+   <h3>Why did my file get bigger after converting?</h3>
+   <p>This usually happens when converting an already well-compressed JPG to PNG, or when using a very high quality setting. Try WebP or lower the quality slider. Remember that PNG is lossless, so it can be larger than a JPG of the same picture.</p>
+  </div>
+  <div class="faq">
+   <h3>What happens to transparent backgrounds when I convert to JPG?</h3>
+   <p>JPG cannot store transparency, so the tool automatically fills transparent pixels with solid white. If you need to keep transparency, choose WebP or PNG instead.</p>
+  </div>
+  <div class="faq">
+   <h3>Is there a file size or usage limit?</h3>
+   <p>There is no upload limit because nothing is uploaded. Very large images are limited only by your device's memory, so extremely high-resolution files may process more slowly on older phones.</p>
+  </div>
+ </article>
+</main>
+
+<footer>
+ <div class="footer-inner">
+  <div>© 2026 Velmora Creatives</div>
+  <nav class="footer-links" aria-label="Footer navigation">
+   <a href="/about/">About</a>
+   <a href="/contact/">Contact</a>
+   <a href="/privacy-policy/">Privacy Policy</a>
+   <a href="/terms/">Terms</a>
+  </nav>
+ </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>

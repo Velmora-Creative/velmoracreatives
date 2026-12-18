@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Image Cropper for E-Commerce &amp; Social Media – 1:1, 4:5, 16:9, 9:16 | Velmora Creatives</title>
+<meta name="description" content="Crop images to perfect aspect ratios for Meesho, Amazon, Flipkart, Instagram, YouTube and TikTok. Free browser-based cropper with touch support. No uploads, no sign-up.">
+<link rel="canonical" href="https://velmoracreatives.com/image-cropper/">
+<meta name="theme-color" content="#0f172a">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" href="/">Velmora <span>Creatives</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/image-converter/">Image Converter</a>
+      <a href="/image-cropper/" class="active" aria-current="page">Image Cropper</a>
+      <a href="/clearpane/">ClearPane</a>
+      <a href="/kitmint/">KitMint</a>
+      <a href="/#all-tools">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>E-Commerce &amp; Social Aspect Ratio Image Cropper</h1>
+    <p>Crop product photos, thumbnails and Reels covers to the exact ratio each platform expects. Everything runs in your browser, so your images never leave your device.</p>
+  </section>
+
+  <section class="card" aria-label="Image cropper tool">
+    <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Upload an image by clicking or dragging and dropping">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+      <strong>Drop your image here or click to browse</strong>
+      <small>Supports PNG, JPG, JPEG, WebP and BMP</small>
+      <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,.png,.jpg,.jpeg,.webp,.bmp" hidden>
+    </div>
+    <div id="error" class="error" role="alert"></div>
+
+    <div id="workspace" class="workspace">
+      <div class="presets" id="presets" role="group" aria-label="Aspect ratio presets">
+        <button type="button" class="preset active" data-ratio="free" aria-pressed="true"><strong>Freeform</strong><span>Custom</span></button>
+        <button type="button" class="preset" data-ratio="1:1" aria-pressed="false"><strong>1:1 Square</strong><span>Meesho, Amazon, Flipkart &amp; Instagram Post</span></button>
+        <button type="button" class="preset" data-ratio="4:5" aria-pressed="false"><strong>4:5 Portrait</strong><span>Instagram Feed &amp; Product Catalogs</span></button>
+        <button type="button" class="preset" data-ratio="16:9" aria-pressed="false"><strong>16:9 Landscape</strong><span>YouTube Thumbnails &amp; Website Banners</span></button>
+        <button type="button" class="preset" data-ratio="9:16" aria-pressed="false"><strong>9:16 Vertical</strong><span>Instagram Reels, YouTube Shorts &amp; TikTok</span></button>
+        <button type="button" class="preset" data-ratio="3:4" aria-pressed="false"><strong>3:4 Standard</strong><span>Standard Product Photo</span></button>
+      </div>
+
+      <div class="layout">
+        <div class="stage" id="stage">
+          <canvas id="cropCanvas" aria-label="Image crop area. Drag the box or its handles to crop."></canvas>
+        </div>
+
+        <aside class="sidebar">
+          <div class="info">
+            <div class="info-row"><span class="k">Crop size</span><span class="v big" id="cropDims">–</span></div>
+            <div class="info-row"><span class="k">Original</span><span class="v" id="origDims">–</span></div>
+            <div class="info-row"><span class="k">Ratio</span><span class="v" id="ratioInfo">Freeform</span></div>
+          </div>
+
+          <div>
+            <label class="lbl" for="format">Output format</label>
+            <select id="format">
+              <option value="image/png">PNG (lossless, transparency)</option>
+              <option value="image/jpeg" selected>JPG (white background)</option>
+              <option value="image/webp">WebP (smallest size)</option>
+            </select>
+          </div>
+
+          <div id="sliderWrap" class="slider-wrap">
+            <label class="lbl" for="quality"><span>Quality</span><span id="qualityVal">90%</span></label>
+            <input id="quality" type="range" min="10" max="100" step="1" value="90">
+            <div id="qualityHint" class="hint">Applies to JPG and WebP.</div>
+          </div>
+
+          <div class="filename" id="fileName"></div>
+
+          <div class="actions">
+            <button id="downloadBtn" class="btn btn-primary" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Crop &amp; Download
+            </button>
+            <button id="resetBtn" class="btn btn-ghost" type="button">Reset / Upload New</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <p class="privacy">🔒 100% private: cropping happens locally with the HTML5 Canvas API. Your images are never uploaded.</p>
+
+  <article>
+    <h2>How to Crop Images for E-Commerce &amp; Social Media</h2>
+    <p>Every marketplace and social network displays pictures in a specific shape. If your photo does not match, the platform will either crop it automatically (often cutting off your product or your face) or add ugly empty bars around it. Cropping the image yourself first gives you full control over what viewers see. Follow these steps:</p>
+    <ol>
+      <li><strong>Upload your photo.</strong> Drag a PNG, JPG, JPEG, WebP or BMP file onto the upload area, or tap it to choose a file from your phone or computer.</li>
+      <li><strong>Pick an aspect ratio preset.</strong> Choose the button that matches where the image will be used. Once a preset is selected, the crop box is locked to that shape, so resizing never distorts your framing. Choose Freeform if you want complete control.</li>
+      <li><strong>Move and resize the crop box.</strong> Drag inside the box to reposition it. Drag a corner or an edge handle to make it larger or smaller. The rule-of-thirds grid helps you place your subject on a third line, which usually looks more balanced than dead centre. Everything works with a mouse or a finger.</li>
+      <li><strong>Check the live dimensions.</strong> The crop size panel shows the real pixel width and height that will be cut from your original file, not the smaller size shown on screen.</li>
+      <li><strong>Choose a format and quality.</strong> Use JPG at around 90% for photographs, PNG for logos or images that need transparency, and WebP when you want the smallest file for a website. JPG exports fill transparent areas with white.</li>
+      <li><strong>Click Crop &amp; Download.</strong> The file is saved as <em>your-filename-cropped.ext</em> at full native resolution.</li>
+    </ol>
+
+    <h2>Ideal Aspect Ratios for Listings, Thumbnails and Reels</h2>
+    <p>The table below summarises commonly recommended sizes. Platforms update their guidelines from time to time, so always confirm the latest requirements in your seller or creator dashboard.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Use case</th><th>Ratio</th><th>Suggested size</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Meesho, Flipkart and Amazon product listings</td><td>1:1</td><td>1000 × 1000 px or larger</td><td>Square images fill listing cards evenly. Amazon recommends at least 1,000 px on the longest side so shoppers can zoom.</td></tr>
+          <tr><td>Instagram post and catalog</td><td>1:1 or 4:5</td><td>1080 × 1080 or 1080 × 1350 px</td><td>4:5 takes up more vertical space in the feed, which helps your post stand out.</td></tr>
+          <tr><td>Standard product photo</td><td>3:4</td><td>1200 × 1600 px</td><td>Popular for apparel and fashion because it shows a full-length garment.</td></tr>
+          <tr><td>YouTube thumbnail and website banner</td><td>16:9</td><td>1280 × 720 px</td><td>Keep text and faces away from the edges. YouTube thumbnails must stay under 2 MB.</td></tr>
+          <tr><td>Reels, YouTube Shorts and TikTok</td><td>9:16</td><td>1080 × 1920 px</td><td>Leave space at the top and bottom, where the app interface covers part of the picture.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Tips for product listings</h3>
+    <ul>
+      <li>Leave a small margin around the product so it never touches the border.</li>
+      <li>Keep framing consistent across a catalog. Customers notice when one photo is zoomed in and another is far away.</li>
+      <li>Crop first at full resolution, then compress. Starting from the original gives sharper results than cropping an already shrunken copy.</li>
+    </ul>
+    <h3>Tips for social content</h3>
+    <ul>
+      <li>Place the main subject along a rule-of-thirds line or intersection for a more professional composition.</li>
+      <li>Check the safe zones. Platform buttons, captions and usernames overlay the image on vertical formats.</li>
+      <li>Export JPG or WebP at 85–90% quality to keep uploads fast without visible loss.</li>
+    </ul>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq">
+      <h3>Are my images uploaded to a server?</h3>
+      <p>No. The cropper uses your browser's HTML5 Canvas API, so the image is processed entirely on your device. Nothing is uploaded, stored or shared.</p>
+    </div>
+    <div class="faq">
+      <h3>Will cropping reduce my image quality?</h3>
+      <p>Cropping removes the pixels outside the box but does not resize the ones inside it. The exported file keeps the original resolution. JPG and WebP apply compression based on the quality slider, so use 100% or choose PNG if you want to avoid any additional loss.</p>
+    </div>
+    <div class="faq">
+      <h3>Why can't I drag the crop box outside the image?</h3>
+      <p>The crop box is intentionally limited to the image area so the exported file never contains empty space. If you need extra background around your subject, use an editor that can extend the canvas, then crop the result here.</p>
+    </div>
+    <div class="faq">
+      <h3>Which ratio should I use for Meesho, Flipkart and Amazon?</h3>
+      <p>A 1:1 square is the safest choice for main listing images on all three. Some apparel categories also accept 3:4 portrait photos. Always check the current image guidelines for your seller category before uploading.</p>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>© 2026 Velmora Creatives</div>
+    <nav class="nav" aria-label="Main navigation">
+  <a href="/image-converter/">Image Converter</a>
+  <a href="/image-cropper/" class="active">Image Cropper</a>
+  <a href="https://velmoracreatives.com">ClearPane</a>
+  <a href="https://velmoracreatives.com">KitMint</a>
+  <a href="/#all-tools">All Tools</a>
+</nav>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
