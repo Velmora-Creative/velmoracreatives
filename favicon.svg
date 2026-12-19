@@ -1,4 +1,30 @@
-<svg xmlns="http://w3.org" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#4F46E5"/>
-  <path d="M18 18 L32 48 L46 18" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Velmora Creatives monogram favicon">
+  <defs>
+    <linearGradient id="velmora-bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+    <linearGradient id="velmora-spark-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#DDD6FE" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect x="0" y="0" width="64" height="64" rx="16" fill="url(#velmora-bg)" />
+
+  
+  <rect x="0.5" y="0.5" width="63" height="63" rx="15.5" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+
+  
+  <path d="M12.5 16.5H21.8L33.2 48.5H25.2L12.5 16.5Z" fill="#FFFFFF" />
+
+  
+  <path d="M29.4 37.8L34.4 48.5H30.8L27.4 40.8Z" fill="#312E81" fill-opacity="0.28" />
+
+  
+  <path d="M35.8 25.5H44.4L34.6 50.5H29.4L35.8 25.5Z" fill="#E0E7FF" />
+
+  
+  <path d="M47.5 11.5L49.4 16.1L54 18L49.4 19.9L47.5 24.5L45.6 19.9L41 18L45.6 16.1L47.5 11.5Z" fill="url(#velmora-spark-grad)" />
 </svg>
